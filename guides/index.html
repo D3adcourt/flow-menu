@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides â Flow</title>
+<meta name="description" content="Setup instructions and help for Flow: installing, the three menus, shaders, themes, mini games and fixes.">
+<meta name="theme-color" content="#101114">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=16">
+</head>
+<body class="scene">
+<div class="bg-scene" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="/"><span class="ndot"></span>Flow</a>
+  <nav class="links" aria-label="Main">
+    <a href="/mods">Mods</a>
+    <a href="/guides">Guides</a>
+    <a href="/#shaders">Shaders</a>
+    <a href="/faq">FAQ</a>
+    <a href="/status"><span class="stdot"></span>Status</a>
+  </nav>
+  <div class="right">
+    <a class="ghost" href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>
+    <a class="pri" href="/files">Download</a>
+  </div>
+  <details class="burger"><summary aria-label="Open menu"><span></span></summary>
+    <div class="bpanel">
+      <a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/#shaders">Shaders</a><a href="/faq">FAQ</a><a href="/status"><span class="stdot"></span>Status</a><a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a><a href="/files">Download</a>
+    </div></details>
+</header>
+
+<main class="pwrap">
+  <p class="peyebrow">Guides</p>
+  <h1 class="ph1">Flow guides</h1>
+  <p class="psub">Setup instructions and help with the features you use. Search, or pick a section.</p>
+
+  <div class="kb">
+    <aside class="kb-side">
+      <input class="kb-search" id="kbq" type="search" placeholder="Search guidesâ¦" aria-label="Search guides">
+      <nav aria-label="Guide sections">
+        <a href="#start">Getting started</a>
+        <a href="#menus">The three menus</a>
+        <a href="#features">Features</a>
+        <a href="#controls">Controls</a>
+        <a href="#problems">Known problems</a>
+      </nav>
+    </aside>
+
+    <div class="kb-main" id="kbmain">
+      <section class="kb-sec" id="start">
+        <h2>Getting started</h2>
+        <p class="lead">Install Flow and open it for the first time.</p>
+
+        <details class="guide" data-text="install setup bepinex plugins download steam" open>
+          <summary><div class="g-row"><div><div class="g-tag">Getting started</div><h3>Install Flow</h3><div class="g-d">From a fresh Gorilla Tag to Flow open in game.</div></div></div></summary>
+          <div class="g-body">
+            <h4>You need</h4>
+            <ul><li>Gorilla Tag on PC, through Steam.</li><li>BepInEx 5 installed into the Gorilla Tag folder.</li></ul>
+            <h4>Steps</h4>
+            <ol>
+              <li>Install BepInEx 5 and run the game once so it builds its folders.</li>
+              <li>Download the latest Flow build from the <a href="/files">downloads page</a> and unzip it.</li>
+              <li>Put the file into <code>Steam/steamapps/common/Gorilla Tag/BepInEx/plugins</code>.</li>
+              <li>Launch Gorilla Tag. Press <kbd>Tab</kbd> on PC â the menu opens.</li>
+            </ol>
+            <p>Nothing happening? See <a href="#problems">Known problems</a>.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="update version gorilla tag broke re-download discord">
+          <summary><div class="g-row"><div><div class="g-tag">Getting started</div><h3>Keeping Flow up to date</h3><div class="g-d">What to do after a Gorilla Tag update.</div></div></div></summary>
+          <div class="g-body">
+            <p>When Gorilla Tag updates, Flow is updated to match. Open the <a href="/status">Status</a> page to see whether the current build is ready, then re-download from the <a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a> and replace the file in <code>BepInEx/plugins</code>. Your settings are kept.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="kb-sec" id="menus">
+        <h2>The three menus</h2>
+        <p class="lead">One set of features, in three places. Use whichever suits the moment.</p>
+
+        <details class="guide" data-text="pc menu tab window desktop keyboard">
+          <summary><div class="g-row"><div><div class="g-tag">Menus</div><h3>PC window â Tab</h3><div class="g-d">A full window you drive with mouse and keyboard.</div></div></div></summary>
+          <div class="g-body">
+            <p>Press <kbd>Tab</kbd> to open the PC window. Everything is laid out in categories down the side; click through them and toggle what you want. This is the fastest way to find a feature when you're at the desk.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="deck os laser pointer vr q panel">
+          <summary><div class="g-row"><div><div class="g-tag">Menus</div><h3>Deck OS â Q</h3><div class="g-d">A floating panel you point a laser at in VR.</div></div></div></summary>
+          <div class="g-body">
+            <p>Press <kbd>Q</kbd> to summon Deck OS. It floats in front of you; point your hand and a laser lands on the panel, then pinch/trigger to click. Use Home to get back, and pick a theme from the panel.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="hand menu w wrist grab vr">
+          <summary><div class="g-row"><div><div class="g-tag">Menus</div><h3>Hand menu â W</h3><div class="g-d">A compact menu held in your hand.</div></div></div></summary>
+          <div class="g-body">
+            <p>Press <kbd>W</kbd> for the in-hand menu â quick toggles that stay with your hand so you can keep playing. It wears your chosen theme, and everyone in your private lobby sees that theme too.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="kb-sec" id="features">
+        <h2>Features</h2>
+        <p class="lead">Help with the things people use most.</p>
+
+        <details class="guide" data-text="shaders gtfx f6 f7 f8 looks visual ultra realism neon">
+          <summary><div class="g-row"><div><div class="g-tag">Features</div><h3>Shaders (GTFX)</h3><div class="g-d">40 looks, from Ultra Realism to Neon City.</div></div></div></summary>
+          <div class="g-body">
+            <p>Flow ships 40 shader looks. In game: <kbd>F6</kbd> turns shaders on and off, <kbd>F7</kbd> and <kbd>F8</kbd> flick to the previous and next look. On the home page you can drag across the picture for a before/after.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="themes hamburbur hand menu colour appearance lobby">
+          <summary><div class="g-row"><div><div class="g-tag">Features</div><h3>Themes</h3><div class="g-d">46 menu themes, including the hamburbur set.</div></div></div></summary>
+          <div class="g-body">
+            <p>Open a menu and pick a theme â there are 46, the hamburbur, hamburbur OG and hamburbur UI themes among them. Your theme is shared: everyone in your private lobby sees the menu in your colours.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="mini games monster hunt infection shapeshifter maps backrooms">
+          <summary><div class="g-row"><div><div class="g-tag">Features</div><h3>Mini Games</h3><div class="g-d">Monster hunt across the Backrooms and 22 maps.</div></div></div></summary>
+          <div class="g-body">
+            <p>Start a round from the menu and pick a mode: 1 Monster, 2 Monsters, Shapeshifter or Infection. Play it across the Backrooms and 22 Gorilla Tag maps. Private lobbies only.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="dont splash water crossing shark deep water skyrise rounds">
+          <summary><div class="g-row"><div><div class="g-tag">Features</div><h3>Don't Splash</h3><div class="g-d">A 7-round crossing game on three courses.</div></div></div></summary>
+          <div class="g-body">
+            <p>Cross without touching the water. Seven rounds across three courses â Beginner, Deep Water (watch the shark) and Skyrise. Last one dry wins.</p>
+          </div>
+        </details>
+
+        <details class="guide" data-text="soundboard voice sounds text to speech private lobby">
+          <summary><div class="g-row"><div><div class="g-tag">Features</div><h3>Soundboard</h3><div class="g-d">Play sounds through your voice.</div></div></div></summary>
+          <div class="g-body">
+            <p>The soundboard plays clips through your in-game voice so the lobby hears them. Browse the built-in sounds in the menu and trigger them with a tap. Private lobbies only.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="kb-sec" id="controls">
+        <h2>Controls</h2>
+        <p class="lead">The keys and inputs that open and drive Flow.</p>
+
+        <details class="guide" data-text="pc controls keyboard tab q w keybinds shortcuts">
+          <summary><div class="g-row"><div><div class="g-tag">Controls</div><h3>PC shortcuts</h3><div class="g-d">The keys that open each menu.</div></div></div></summary>
+          <div class="g-body">
+            <ul>
+              <li><kbd>Tab</kbd> â open or close the PC window.</li>
+              <li><kbd>Q</kbd> â summon Deck OS.</li>
+              <li><kbd>W</kbd> â open the in-hand menu.</li>
+              <li><kbd>F6</kbd> â shaders on/off Â· <kbd>F7</kbd>/<kbd>F8</kbd> â previous/next look.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="guide" data-text="vr controls laser pointer trigger grab wrist">
+          <summary><div class="g-row"><div><div class="g-tag">Controls</div><h3>VR inputs</h3><div class="g-d">Pointing, clicking and grabbing in headset.</div></div></div></summary>
+          <div class="g-body">
+            <p>Open Deck OS, point your hand at the panel and a laser lands on it, then pull the trigger to click. The in-hand menu follows your hand â look at it and tap the buttons.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="kb-sec" id="problems">
+        <h2>Known problems</h2>
+        <p class="lead">Quick fixes for the usual snags.</p>
+
+        <details class="guide" data-text="menu wont open not opening bepinex plugins fix">
+          <summary><div class="g-row"><div><div class="g-tag">Fixes</div><h3>The menu won't open</h3><div class="g-d">Nothing happens on Tab / Q / W.</div></div></div></summary>
+          <div class="g-body">
+            <ol>
+              <li>Check BepInEx 5 is installed and that running the game once created the <code>BepInEx</code> folder.</li>
+              <li>Confirm the Flow file is directly inside <code>BepInEx/plugins</code>.</li>
+              <li>Make sure you're using the current build â see <a href="/status">Status</a>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="guide" data-text="features off public lobby disabled turned off">
+          <summary><div class="g-row"><div><div class="g-tag">Fixes</div><h3>Features turned themselves off</h3><div class="g-d">Everything stops in a public room.</div></div></div></summary>
+          <div class="g-body">
+            <p>That's on purpose. Flow disables itself the moment you join a public lobby. Go back to a private lobby or offline play and it comes back.</p>
+          </div>
+        </details>
+      </section>
+
+      <p class="mempty" id="kbnone" hidden>No guides match that. Try a different word, or ask in the <a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener" style="color:#9fb6ff">Discord</a>.</p>
+    </div>
+  </div>
+
+  <footer class="pfoot">
+    <span>Flow is not made by or affiliated with Another Axiom.</span>
+    <nav class="pfl"><a href="/terms">Terms</a><a href="/">flow-menu.com</a></nav>
+  </footer>
+</main>
+
+<script>(function(){
+  var p=(location.pathname.replace(/\/+$/,'')||'/');
+  document.querySelectorAll('.nav .links a,.bpanel a').forEach(function(a){if(a.getAttribute('href')===p)a.classList.add('on');});
+  var q=document.getElementById('kbq'), none=document.getElementById('kbnone');
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(), any=false;
+    document.querySelectorAll('.kb-sec').forEach(function(sec){
+      var shown=0;
+      sec.querySelectorAll('.guide').forEach(function(g){
+        var hay=(g.getAttribute('data-text')+' '+g.textContent).toLowerCase();
+        var m=!t||hay.indexOf(t)>-1; g.classList.toggle('hide',!m); if(m)shown++;
+      });
+      sec.classList.toggle('hide',shown===0); if(shown)any=true;
+    });
+    none.hidden=any;
+  });
+})();</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b6181c1105054a2b9989766361c45b0b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

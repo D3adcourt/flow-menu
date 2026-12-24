@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow, a mod menu for Gorilla Tag</title>
+<meta name="description" content="Flow is a BepInEx mod menu for Gorilla Tag with a PC menu, a laser-pointer Deck OS and a hand menu. Private lobbies and offline only.">
+<meta name="theme-color" content="#101114">
+<meta property="og:title" content="Flow, a mod menu for Gorilla Tag">
+<meta property="og:description" content="PC menu, Deck OS and hand menu, with 40 shader looks. Private lobbies and offline only.">
+<meta property="og:image" content="https://flow-menu.com/maps/beach/03.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="ndot"></span>Flow</a>
+  <nav class="links" aria-label="Main">
+    <a href="/mods">Mods</a>
+    <a href="/guides">Guides</a>
+    <a href="/#shaders">Shaders</a>
+    <a href="/faq">FAQ</a>
+    <a href="/status"><span class="stdot"></span>Status</a>
+  </nav>
+  <div class="right">
+    <a class="ghost" href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>
+    <a class="pri" href="/files">Download</a>
+  </div>
+  <details class="burger"><summary aria-label="Open menu"><span></span></summary>
+    <div class="bpanel">
+      <a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/#shaders">Shaders</a><a href="/#themes">Themes</a><a href="/#games">Games</a><a href="/faq">FAQ</a><a href="/status"><span class="stdot"></span>Status</a><a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a><a href="/files">Download</a>
+    </div></details>
+</header>
+
+<main>
+<section class="wrap intro">
+  <h1>Flow is a mod menu for Gorilla&nbsp;Tag.</h1>
+  <p>Open it in a window on your PC, point a laser at it in VR, or hold it in your hand. It only runs offline and in private lobbies.</p>
+  <div class="cta">
+    <a class="btn pri" href="/files"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download</a>
+    <a class="btn ghost" href="#games">See the games</a>
+  </div>
+</section>
+
+<section class="wrap demo" aria-label="Try the menus">
+  <div class="demo-bar">
+  <div class="switch" id="modes" role="group" aria-label="Which menu to show">
+    <button data-mode="pc" aria-pressed="true">PC menu <kbd>Tab</kbd></button>
+    <button data-mode="deck" aria-pressed="false">Deck OS <kbd>Q</kbd></button>
+    <button data-mode="hand" aria-pressed="false">Hand menu <kbd>W</kbd></button>
+  </div>
+  <div class="switch maps" id="maps" role="group" aria-label="Which map to show behind the menu"></div>
+  </div>
+  <div class="stage" id="stage" data-mode="pc">
+    <img class="scene" id="scene" src="maps/forest/00.webp" width="1600" height="900" alt="">
+    <div class="screen" id="screen"><div class="fit" id="fit"></div></div>
+    <div class="laser" id="laser" hidden></div>
+  </div>
+  <p class="note" id="demo-note"></p>
+</section>
+
+<section class="wrap" id="shaders">
+  <div class="head">
+    <h2>40 shader looks</h2>
+    <p>Press F7 and F8 in game to flick through them, or F6 to turn them off. Drag across the picture for before and after. The arrows on it change the map.</p>
+  </div>
+  <figure class="compare" id="compare">
+    <img id="cmp-after" src="maps/forest/02.webp" width="1600" height="900" alt="">
+    <img id="cmp-before" src="maps/forest/00.webp" width="1600" height="900" alt="">
+    <span class="bar" aria-hidden="true"></span>
+    <input type="range" id="cmp-range" min="0" max="100" value="38" aria-label="How much of the original to show">
+    <button class="arrow" id="map-prev" aria-label="Previous map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12 15 6"/></svg></button>
+    <button class="arrow" id="map-next" aria-label="Next map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18 15 12 9 6"/></svg></button>
+    <span class="map-name" id="map-name" aria-live="polite"></span>
+  </figure>
+  <div class="look-line">
+    <div class="look-step"><button class="arrow" id="look-prev" aria-label="Previous look"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12 15 6"/></svg></button><span id="look-count"></span><button class="arrow" id="look-next" aria-label="Next look"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18 15 12 9 6"/></svg></button></div>
+    <h3 id="look-name" aria-live="polite"></h3><p id="look-desc"></p>
+  </div>
+  <div class="looks" id="looks"></div>
+  <p class="note">All captured in Gorilla Tag with the shaders running, during the winter update.</p>
+</section>
+
+<section id="themes">
+  <div class="wrap head">
+    <h2>Themes</h2>
+    <p>How the hand menu looks. Flow's own glass one, plus recreations of menus people already know. In a private lobby, anyone else with Flow sees the one you picked.</p>
+  </div>
+  <div class="carousel" id="carousel">
+    <h3 id="theme-name" aria-live="polite"></h3>
+    <div class="covers" id="covers">
+      <button class="cover prev" aria-label="Previous theme"><canvas></canvas></button>
+      <div class="cover cur"><canvas id="theme-canvas" role="img"></canvas></div>
+      <button class="cover next" aria-label="Next theme"><canvas></canvas></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap games" id="games">
+  <div class="head">
+    <h2>Games to play together</h2>
+    <p>Turn a private lobby into a monster hunt, or a dash across the water. Everyone needs Flow â it runs on Gorilla Tag's own private rooms, so nothing goes to a public lobby.</p>
+  </div>
+
+  <div class="mg-hero" style="background-image:linear-gradient(90deg,#060606f0,#06060688 55%,#06060633),url(maps/forest/29.webp)">
+    <div class="mg-hero-in">
+      <span class="mg-kicker">Mini Games Â· Monster hunt</span>
+      <h3>Be the monster, or run from it.</h3>
+      <p>One lobby, one goal: survive. Pick a mode, vote on a map, and Flow drops everyone in together. The monster is faster and tears survivors apart up close; the last gorilla standing wins.</p>
+      <div class="mg-modes">
+        <div><b>1 Monster</b><span>One player starts as the monster and hunts everyone.</span></div>
+        <div><b>2 Monsters</b><span>Two monsters hunt the lobby. Needs at least four players.</span></div>
+        <div><b>Shapeshifter</b><span>The hunter looks like a normal gorilla. Press B to transform, then strike.</span></div>
+        <div><b>Infection</b><span>Anyone the monster catches joins the monsters, until no one is left.</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="mg-maps"><b>Where you play:</b> the Backrooms, or any of 22 Gorilla Tag maps â Forest, City, Canyons, Clouds, Caves, Beach, Mountains, Metropolis, Good Monke Mall, Arcade, Mines, Arena, Bayou, Space and more.</p>
+
+  <div class="mg-split">
+    <div class="mg-card" style="background-image:linear-gradient(0deg,#05070bf2,#05070b55 60%,#05070b22),url(maps/beach/20.webp)">
+      <span class="mg-kicker">Don't Splash</span>
+      <h3>Seven rounds. Don't touch the water.</h3>
+      <p>Cross the hall on pads that hold â then don't. Each round gives you less time, the water rises, and from round two every pad sinks after a few taps. Three courses:</p>
+      <ul class="mg-rounds">
+        <li><b>Beginner</b> â the pads hold. Just beat the rising water to the exit.</li>
+        <li><b>Deep Water</b> â a Mako shark circles below. One wrong step and it takes you under.</li>
+        <li><b>Skyrise</b> â hanging pipes that swing harder with every tap.</li>
+      </ul>
+    </div>
+    <div class="mg-card mg-gore">
+      <span class="mg-kicker">Gruesome</span>
+      <h3>Optional gore.</h3>
+      <p>Spawn practice gorillas and pull them apart â tear a head or an arm, crush, or burst the body â with three levels of blood and debris.</p>
+      <p class="mg-note">Off by default, and it only shows on your own screen unless you turn on sharing. Mature content.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="mods">
+  <div class="head">
+    <h2>Mods</h2>
+    <p>Every menu has the same buttons. Hold grip on one, or right click it on PC, to change its settings.</p>
+  </div>
+  <dl class="mods" id="mod-list"></dl>
+</section>
+
+<section class="wrap install" id="install">
+  <div>
+    <h2>Install</h2>
+    <ol>
+      <li>Install <a href="https://docs.bepinex.dev/articles/user_guide/installation/index.html" rel="noopener">BepInEx 5</a> into your Gorilla Tag folder.</li>
+      <li>Put Flow in <code>BepInEx/plugins</code>.</li>
+      <li>Join a code.</li>
+    </ol>
+    <p>If you join a public lobby, every mod turns off and the menus close.</p>
+  </div>
+  <table>
+    <thead><tr><th></th><th>In VR</th><th>On PC</th></tr></thead>
+    <tbody>
+      <tr><th>Hand menu</th><td>In your menu hand. Press with the other hand.</td><td><kbd>W</kbd></td></tr>
+      <tr><th>Deck OS</th><td><kbd>B</kbd>, then point and pull the trigger</td><td><kbd>Q</kbd></td></tr>
+      <tr><th>PC menu</th><td></td><td><kbd>Tab</kbd></td></tr>
+      <tr><th>Mod settings</th><td>Hold grip and press it</td><td>Right click</td></tr>
+      <tr><th>Favourite</th><td>Hold trigger and press it</td><td>Middle click</td></tr>
+      <tr><th>Shaders</th><td></td><td><kbd>F6</kbd> on or off, <kbd>F7</kbd> <kbd>F8</kbd> change look</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer class="wrap sitefoot">
+  <span>Flow is not made by or affiliated with Another Axiom.</span>
+  <nav><a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/faq">FAQ</a><a href="/status">Status</a><a href="/terms">Terms</a></nav>
+</footer>
+<script src="menus.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b6181c1105054a2b9989766361c45b0b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

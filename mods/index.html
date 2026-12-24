@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods â Flow</title>
+<meta name="description" content="Every feature in Flow, by category: movement, rig effects, shaders, themes, mini games and more. Search and preview.">
+<meta name="theme-color" content="#101114">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=16">
+</head>
+<body class="scene">
+<div class="bg-scene" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="/"><span class="ndot"></span>Flow</a>
+  <nav class="links" aria-label="Main">
+    <a href="/mods">Mods</a>
+    <a href="/guides">Guides</a>
+    <a href="/#shaders">Shaders</a>
+    <a href="/faq">FAQ</a>
+    <a href="/status"><span class="stdot"></span>Status</a>
+  </nav>
+  <div class="right">
+    <a class="ghost" href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>
+    <a class="pri" href="/files">Download</a>
+  </div>
+  <details class="burger"><summary aria-label="Open menu"><span></span></summary>
+    <div class="bpanel">
+      <a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/#shaders">Shaders</a><a href="/faq">FAQ</a><a href="/status"><span class="stdot"></span>Status</a><a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a><a href="/files">Download</a>
+    </div></details>
+</header>
+
+<main class="pwrap">
+  <p class="peyebrow">Mods Â· 0.1.0</p>
+  <h1 class="ph1">Mods</h1>
+  <p class="psub" id="mcount">Loading the catalogâ¦</p>
+
+  <div class="mtools">
+    <div class="msearch">
+      <svg class="si" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search mods" aria-label="Search mods" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <button class="mtoggle" id="prevtog" aria-pressed="false"><span class="tr"></span>Has preview</button>
+  </div>
+
+  <div class="mlayout">
+    <nav class="mcats" id="cats" aria-label="Mod categories"></nav>
+    <div class="mmain">
+      <div class="mhead"><h2 id="curname">All mods</h2><span class="sub">Featured first in each category</span></div>
+      <div id="list"></div>
+      <p class="mempty" id="none" hidden>Nothing matches that search.</p>
+    </div>
+  </div>
+
+  <footer class="pfoot">
+    <span>Flow is not made by or affiliated with Another Axiom. Private lobbies and offline only.</span>
+    <nav class="pfl"><a href="/terms">Terms</a><a href="/">flow-menu.com</a></nav>
+  </footer>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ICON={
+  all:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  movement:'<path d="M13 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM7 21l3-5 2 2v4M12 13l-2-4 4-1 3 3 3 .5"/>',
+  vrrig:'<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4l-2-2h-2l-2 2H5a2 2 0 0 1-2-2z"/>',
+  multiplayer:'<path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5s6 2 6 5M17 11a3 3 0 1 0-2-5.2M22 20c0-2.4-1.6-4.2-4-4.8"/>',
+  visual:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  fun:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+  shaders:'<path d="M12 3l2.2 5.3L20 9l-4 3.8L17 19l-5-3-5 3 1-6.2L4 9l5.8-.7z"/>',
+  themes:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.8-1.6-.8-2.6c0-.8.6-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="12" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  games:'<rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01"/>',
+  sound:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>'
+};
+const CATS=[
+  {id:'movement',name:'Movement',k:['mods','Movement']},
+  {id:'vrrig',name:'VR Rig',k:['mods','VR Rig']},
+  {id:'multiplayer',name:'Multiplayer',k:['mods','Multiplayer']},
+  {id:'visual',name:'Visual',k:['mods','Visual']},
+  {id:'fun',name:'Fun',k:['mods','Fun']},
+  {id:'shaders',name:'Shaders',k:['looks']},
+  {id:'themes',name:'Themes',k:['themes']},
+  {id:'games',name:'Mini Games',k:['games']},
+  {id:'sound',name:'Soundboard',k:['sounds']},
+];
+let MODS=[], cur='all';
+
+function build(d){
+  const out=[];
+  const push=(cat,name,desc,preview)=>out.push({cat,name,desc,preview:preview||null});
+  for(const c of CATS){
+    if(c.k[0]==='mods'){ (d.mods[c.k[1]]||[]).forEach(r=>push(c.id,r[0],r[1])); }
+    else if(c.id==='shaders'){ (d.looks||[]).forEach(r=>push('shaders',r[1],r[2],{type:'img',src:'/maps/forest/'+r[0]+'.webp',cap:esc(r[1])+' â GTFX, in game'})); }
+    else if(c.id==='themes'){ (d.themes||[]).forEach(t=>push('themes',t.name,'A hand-menu theme. Everyone in your private lobby sees the menu in your colours.')); }
+    else if(c.id==='games'){ const g=d.games||{}; Object.keys(g).forEach(k=>g[k].forEach(r=>push('games',r[0],r[1]))); }
+    else if(c.id==='sound'){ const s=d.sounds||{}; Object.keys(s).forEach(k=>s[k].forEach(n=>push('sound',n,k==='Sound effects'?'A soundboard effect that plays through your voice.':'An ambient sound that plays through your voice.'))); }
+  }
+  // featured = first of each category
+  const seen={}; out.forEach(m=>{ if(!seen[m.cat]){m.feat=true;seen[m.cat]=1;} });
+  return out;
+}
+
+function cats(){
+  const counts={all:MODS.length};
+  CATS.forEach(c=>counts[c.id]=MODS.filter(m=>m.cat===c.id).length);
+  const row=(id,name)=>`<button data-c="${id}" class="${id===cur?'on':''}"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg></span>${esc(name)}<span class="ct">${counts[id]||0}</span></button>`;
+  $('#cats').innerHTML=row('all','All mods')+CATS.filter(c=>counts[c.id]).map(c=>row(c.id,c.name)).join('');
+  $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;draw();window.scrollTo({top:0,behavior:'smooth'});});
+}
+
+function card(m){
+  const id=slug(m.name);
+  const prev=m.preview?`<button class="mprev" data-prev="${id}">${m.preview.type==='video'?'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch preview':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.3"/></svg>See it in game'}</button>`:'';
+  return `<article class="mcard" id="${id}" data-text="${esc((m.name+' '+m.desc).toLowerCase())}" data-prev="${m.preview?1:0}">
+    <h4>${esc(m.name)}${m.feat?'<span class="feat">Featured</span>':''}</h4>
+    <p>${esc(m.desc)}</p>
+    <div class="mact">${prev}<button class="mlink" data-copy="${id}" title="Copy link to ${esc(m.name)}" aria-label="Copy link to ${esc(m.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M10.5 6.5l1-1a4 4 0 0 1 6 6l-1 1M13.5 17.5l-1 1a4 4 0 0 1-6-6l1-1"/></svg></button></div>
+    <div class="mmedia" hidden></div>
+  </article>`;
+}
+
+function draw(){
+  const q=$('#q').value.trim().toLowerCase();
+  const onlyPrev=$('#prevtog').getAttribute('aria-pressed')==='true';
+  $('#curname').textContent = cur==='all'?'All mods':(CATS.find(c=>c.id===cur)||{}).name;
+  const list=$('#list'); let shown=0;
+  const order = cur==='all' ? CATS.map(c=>c.id) : [cur];
+  let html='';
+  for(const cid of order){
+    const items=MODS.filter(m=>m.cat===cid).filter(m=>{
+      if(onlyPrev&&!m.preview) return false;
+      if(!q) return true;
+      return (m.name+' '+m.desc).toLowerCase().indexOf(q)>-1;
+    });
+    if(!items.length) continue;
+    shown+=items.length;
+    const cname=(CATS.find(c=>c.id===cid)||{}).name;
+    html+=`<div class="mgroup"><h3>${esc(cname)} <span class="n">${items.length}</span></h3><div class="mgrid">${items.map(card).join('')}</div></div>`;
+  }
+  list.innerHTML=html;
+  $('#none').hidden=shown>0;
+  // wire previews + copy
+  list.querySelectorAll('.mprev').forEach(b=>b.onclick=()=>{
+    const art=b.closest('.mcard'), box=$('.mmedia',art);
+    if(!box.hidden){box.hidden=true;box.innerHTML='';b.classList.remove('open');return;}
+    const m=MODS.find(x=>slug(x.name)===art.id);
+    if(!m||!m.preview)return;
+    const p=m.preview;
+    box.innerHTML=(p.type==='video'
+      ?`<video src="${p.src}" controls playsinline preload="metadata"></video>`
+      :`<img src="${p.src}" loading="lazy" alt="${p.cap}">`)+`<div class="cap">${p.cap}</div>`;
+    box.hidden=false;b.classList.add('open');
+  });
+  list.querySelectorAll('.mlink').forEach(b=>b.onclick=()=>{
+    const url=location.origin+location.pathname+'#'+b.dataset.copy;
+    navigator.clipboard&&navigator.clipboard.writeText(url);
+    const old=b.innerHTML;b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#46d08a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+    setTimeout(()=>b.innerHTML=old,1100);
+  });
+  cats();
+}
+
+fetch('/data.json?v=13').then(r=>r.json()).then(d=>{
+  MODS=build(d);
+  $('#mcount').textContent=`${MODS.length} features in ${new Set(MODS.map(m=>m.cat)).size} categories. All of them are included, and new ones come with free updates.`;
+  // deep link
+  const h=location.hash.slice(1);
+  draw();
+  if(h){const el=document.getElementById(h);if(el){el.scrollIntoView({block:'center'});el.style.outline='2px solid #6ea0ff';setTimeout(()=>el.style.outline='',1600);}}
+}).catch(()=>{$('#mcount').textContent='Could not load the catalog. Try again in a moment.';});
+
+// search shortcuts
+const q=$('#q');
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}if(e.key==='Escape'){q.blur();}});
+q.addEventListener('input',draw);
+$('#prevtog').onclick=function(){const on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',String(!on));this.classList.toggle('on',!on);draw();};
+
+// active nav
+(function(){var p=(location.pathname.replace(/\/+$/,'')||'/');document.querySelectorAll('.nav .links a,.bpanel a').forEach(function(a){if(a.getAttribute('href')===p)a.classList.add('on');});})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b6181c1105054a2b9989766361c45b0b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

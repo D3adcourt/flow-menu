@@ -1,0 +1,781 @@
+{
+  "id": "p4",
+  "name": "Project Four",
+  "keyColor": "4A4A4AFF",
+  "keyBackColor": "2D2D2DFF",
+  "parts": [
+    {
+      "role": "decor",
+      "kind": "box",
+      "x": 0,
+      "y": -0.01443,
+      "w": 0.17867,
+      "h": 0.2554,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "decor",
+      "kind": "box",
+      "x": 0,
+      "y": -0.01443,
+      "w": 0.17516,
+      "h": 0.25189,
+      "color": "2E2E2EFF"
+    },
+    {
+      "role": "return",
+      "kind": "box",
+      "x": 0.00043,
+      "y": 0.05115,
+      "w": 0.04609,
+      "h": 0.02493,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "return",
+      "kind": "box",
+      "x": 0.00043,
+      "y": 0.05115,
+      "w": 0.04308,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "return",
+      "kind": "icon",
+      "x": 0,
+      "y": 0.0513,
+      "w": 0.01285,
+      "h": 0.01287,
+      "color": "FFFFFFFF",
+      "icon": "back"
+    },
+    {
+      "role": "return",
+      "kind": "icon",
+      "x": 0,
+      "y": 0.0513,
+      "w": 0.01267,
+      "h": 0.0127,
+      "color": "FFFFFFFF",
+      "icon": "home"
+    },
+    {
+      "role": "prev",
+      "kind": "box",
+      "x": -0.05308,
+      "y": 0.05115,
+      "w": 0.04609,
+      "h": 0.02493,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "next",
+      "kind": "box",
+      "x": 0.053,
+      "y": 0.05115,
+      "w": 0.04609,
+      "h": 0.02493,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "prev",
+      "kind": "box",
+      "x": -0.05308,
+      "y": 0.05115,
+      "w": 0.04308,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "next",
+      "kind": "box",
+      "x": 0.053,
+      "y": 0.05115,
+      "w": 0.04308,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "disconnect",
+      "kind": "box",
+      "x": 0,
+      "y": 0.12943,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "disconnect",
+      "kind": "box",
+      "x": 0,
+      "y": 0.12943,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "kind": "box",
+      "x": 0,
+      "y": 0.02112,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "kind": "box",
+      "x": 0,
+      "y": 0.02112,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "kind": "box",
+      "x": 0,
+      "y": 0.0209,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "kind": "box",
+      "x": 0,
+      "y": 0.0209,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "kind": "box",
+      "x": -0.06317,
+      "y": 0.0209,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "kind": "box",
+      "x": 0.06326,
+      "y": 0.0209,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "kind": "box",
+      "x": -0.06317,
+      "y": 0.0209,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "kind": "box",
+      "x": 0.06326,
+      "y": 0.0209,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "index": 1,
+      "kind": "box",
+      "x": 0,
+      "y": -0.00751,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "index": 1,
+      "kind": "box",
+      "x": 0,
+      "y": -0.00751,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "index": 1,
+      "kind": "box",
+      "x": 0,
+      "y": -0.00775,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "index": 1,
+      "kind": "box",
+      "x": 0,
+      "y": -0.00775,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "index": 1,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.00775,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "index": 1,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.00775,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "index": 1,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.00775,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "index": 1,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.00775,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "index": 2,
+      "kind": "box",
+      "x": 0,
+      "y": -0.03616,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "index": 2,
+      "kind": "box",
+      "x": 0,
+      "y": -0.03616,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "index": 2,
+      "kind": "box",
+      "x": 0,
+      "y": -0.03638,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "index": 2,
+      "kind": "box",
+      "x": 0,
+      "y": -0.03638,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "index": 2,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.03638,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "index": 2,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.03638,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "index": 2,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.03638,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "index": 2,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.03638,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "index": 3,
+      "kind": "box",
+      "x": 0,
+      "y": -0.06479,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "index": 3,
+      "kind": "box",
+      "x": 0,
+      "y": -0.06479,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "index": 3,
+      "kind": "box",
+      "x": 0,
+      "y": -0.06503,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "index": 3,
+      "kind": "box",
+      "x": 0,
+      "y": -0.06503,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "index": 3,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.06503,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "index": 3,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.06503,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "index": 3,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.06503,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "index": 3,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.06503,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "index": 4,
+      "kind": "box",
+      "x": 0,
+      "y": -0.09341,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "index": 4,
+      "kind": "box",
+      "x": 0,
+      "y": -0.09341,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "index": 4,
+      "kind": "box",
+      "x": 0,
+      "y": -0.09366,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "index": 4,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.09366,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "index": 4,
+      "kind": "box",
+      "x": 0,
+      "y": -0.09366,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "index": 4,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.09366,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "index": 4,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.09366,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "index": 4,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.09366,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "slot",
+      "index": 5,
+      "kind": "box",
+      "x": 0,
+      "y": -0.12207,
+      "w": 0.15212,
+      "h": 0.02553,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "slot",
+      "index": 5,
+      "kind": "box",
+      "x": 0,
+      "y": -0.12207,
+      "w": 0.1485,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "number",
+      "index": 5,
+      "kind": "box",
+      "x": 0,
+      "y": -0.12228,
+      "w": 0.1082,
+      "h": 0.02512,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "number",
+      "index": 5,
+      "kind": "box",
+      "x": 0,
+      "y": -0.12228,
+      "w": 0.10499,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "minus",
+      "index": 5,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.12228,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "plus",
+      "index": 5,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.12228,
+      "w": 0.02566,
+      "h": 0.02535,
+      "color": "FFFFFF80"
+    },
+    {
+      "role": "minus",
+      "index": 5,
+      "kind": "box",
+      "x": -0.06317,
+      "y": -0.12228,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "plus",
+      "index": 5,
+      "kind": "box",
+      "x": 0.06326,
+      "y": -0.12228,
+      "w": 0.02222,
+      "h": 0.02191,
+      "color": "494949FF"
+    },
+    {
+      "role": "title",
+      "kind": "text",
+      "x": -0.00121,
+      "y": 0.09232,
+      "w": 0.12835,
+      "h": 0.03497,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "caps": true,
+      "cap": 0.03498
+    },
+    {
+      "role": "version",
+      "kind": "text",
+      "x": -0.00121,
+      "y": 0.07147,
+      "w": 0.07335,
+      "h": 0.0155175,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.01599
+    },
+    {
+      "role": "disconnect",
+      "kind": "text",
+      "x": 0,
+      "y": 0.12767,
+      "w": 0.14493,
+      "h": 0.02066,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "kind": "text",
+      "x": 0,
+      "y": 0.01959,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "kind": "text",
+      "x": 0,
+      "y": 0.01959,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "index": 1,
+      "kind": "text",
+      "x": 0,
+      "y": -0.00903,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "index": 1,
+      "kind": "text",
+      "x": 0,
+      "y": -0.00903,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "index": 2,
+      "kind": "text",
+      "x": 0,
+      "y": -0.03769,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "index": 2,
+      "kind": "text",
+      "x": 0,
+      "y": -0.03769,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "index": 3,
+      "kind": "text",
+      "x": 0,
+      "y": -0.06631,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "index": 3,
+      "kind": "text",
+      "x": 0,
+      "y": -0.06631,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "index": 4,
+      "kind": "text",
+      "x": 0,
+      "y": -0.09494,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "index": 4,
+      "kind": "text",
+      "x": 0,
+      "y": -0.09494,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "slot",
+      "index": 5,
+      "kind": "text",
+      "x": 0,
+      "y": -0.1236,
+      "w": 0.14493,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    },
+    {
+      "role": "number",
+      "index": 5,
+      "kind": "text",
+      "x": 0,
+      "y": -0.1236,
+      "w": 0.09848,
+      "h": 0.02069,
+      "color": "FFFFFFFF",
+      "text": "",
+      "align": "center",
+      "cap": 0.02069
+    }
+  ]
+}

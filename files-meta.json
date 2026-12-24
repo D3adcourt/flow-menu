@@ -1,0 +1,745 @@
+{
+  "repo": {
+    "title": "Flow",
+    "tagline": "A mod menu for Gorilla Tag â frosted-glass hand menu, Deck OS and PC window.",
+    "about": "The open parts of Flow: the menu UI, 48 hand-menu themes, 40 GTFX shader presets, the Don't Splash mini game, settings and the networking that shows your menus to other Flow players. Private lobbies and offline only.",
+    "default_file": "README.md",
+    "stats": {
+      "files": 123,
+      "themes": 46,
+      "shaders": 40
+    }
+  },
+  "tree": [
+    {
+      "name": "LICENSE.md",
+      "type": "file",
+      "size": 4014
+    },
+    {
+      "name": "Drawing",
+      "type": "dir",
+      "children": [
+        {
+          "name": "BlurBackdrop.cs",
+          "type": "file",
+          "size": 3527
+        },
+        {
+          "name": "Icons.cs",
+          "type": "file",
+          "size": 7616
+        },
+        {
+          "name": "PlayerViews.cs",
+          "type": "file",
+          "size": 7282
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 412
+        },
+        {
+          "name": "UIKit.cs",
+          "type": "file",
+          "size": 29106
+        }
+      ]
+    },
+    {
+      "name": "GameHelpers",
+      "type": "dir",
+      "children": [
+        {
+          "name": "FlowPaths.cs",
+          "type": "file",
+          "size": 2946
+        },
+        {
+          "name": "Game.cs",
+          "type": "file",
+          "size": 11466
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 169
+        }
+      ]
+    },
+    {
+      "name": "Menus",
+      "type": "dir",
+      "children": [
+        {
+          "name": "DeckOS",
+          "type": "dir",
+          "children": [
+            {
+              "name": "DeckOS.cs",
+              "type": "file",
+              "size": 81345
+            }
+          ]
+        },
+        {
+          "name": "HandMenu",
+          "type": "dir",
+          "children": [
+            {
+              "name": "HandKeyboard.cs",
+              "type": "file",
+              "size": 5447
+            },
+            {
+              "name": "HandMenu.cs",
+              "type": "file",
+              "size": 55329
+            },
+            {
+              "name": "HandTheme.cs",
+              "type": "file",
+              "size": 6109
+            }
+          ]
+        },
+        {
+          "name": "PcMenu",
+          "type": "dir",
+          "children": [
+            {
+              "name": "DesktopMenu.cs",
+              "type": "file",
+              "size": 93421
+            }
+          ]
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 518
+        },
+        {
+          "name": "TextEntry.cs",
+          "type": "file",
+          "size": 1615
+        }
+      ]
+    },
+    {
+      "name": "Minigames",
+      "type": "dir",
+      "children": [
+        {
+          "name": "Splash",
+          "type": "dir",
+          "children": [
+            {
+              "name": "DontSplash.cs",
+              "type": "file",
+              "size": 17941
+            },
+            {
+              "name": "SplashGames.cs",
+              "type": "file",
+              "size": 3567
+            },
+            {
+              "name": "SplashParts.cs",
+              "type": "file",
+              "size": 13040
+            },
+            {
+              "name": "SplashStage.cs",
+              "type": "file",
+              "size": 5709
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Networking",
+      "type": "dir",
+      "children": [
+        {
+          "name": "MenuNet.cs",
+          "type": "file",
+          "size": 23158
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 224
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "type": "dir",
+      "children": [
+        {
+          "name": "MenuSettings.cs",
+          "type": "file",
+          "size": 12419
+        },
+        {
+          "name": "ModConfig.cs",
+          "type": "file",
+          "size": 3665
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 187
+        }
+      ]
+    },
+    {
+      "name": "Shaders",
+      "type": "dir",
+      "children": [
+        {
+          "name": "Presets",
+          "type": "dir",
+          "children": [
+            {
+              "name": "01 Natural Plus.ini",
+              "type": "file",
+              "size": 197
+            },
+            {
+              "name": "02 Ultra Realism.ini",
+              "type": "file",
+              "size": 456
+            },
+            {
+              "name": "03 Golden Hour.ini",
+              "type": "file",
+              "size": 557
+            },
+            {
+              "name": "04 After Rain.ini",
+              "type": "file",
+              "size": 507
+            },
+            {
+              "name": "05 Midnight Aurora.ini",
+              "type": "file",
+              "size": 475
+            },
+            {
+              "name": "06 Cinematic.ini",
+              "type": "file",
+              "size": 339
+            },
+            {
+              "name": "07 Neon Grid.ini",
+              "type": "file",
+              "size": 424
+            },
+            {
+              "name": "08 Vaporwave.ini",
+              "type": "file",
+              "size": 405
+            },
+            {
+              "name": "09 Cel Toon.ini",
+              "type": "file",
+              "size": 266
+            },
+            {
+              "name": "10 Comic Book.ini",
+              "type": "file",
+              "size": 254
+            },
+            {
+              "name": "11 Pencil Sketch.ini",
+              "type": "file",
+              "size": 236
+            },
+            {
+              "name": "12 Retro CRT.ini",
+              "type": "file",
+              "size": 217
+            },
+            {
+              "name": "13 8-Bit.ini",
+              "type": "file",
+              "size": 225
+            },
+            {
+              "name": "14 Noir.ini",
+              "type": "file",
+              "size": 339
+            },
+            {
+              "name": "15 Sunny Day.ini",
+              "type": "file",
+              "size": 379
+            },
+            {
+              "name": "16 Neon City.ini",
+              "type": "file",
+              "size": 740
+            },
+            {
+              "name": "17 Cyber Rain.ini",
+              "type": "file",
+              "size": 699
+            },
+            {
+              "name": "18 Vibrant.ini",
+              "type": "file",
+              "size": 301
+            },
+            {
+              "name": "19 Crystal Glass.ini",
+              "type": "file",
+              "size": 400
+            },
+            {
+              "name": "20 Thunderstorm.ini",
+              "type": "file",
+              "size": 664
+            },
+            {
+              "name": "21 Winter Snow.ini",
+              "type": "file",
+              "size": 511
+            },
+            {
+              "name": "22 Blizzard.ini",
+              "type": "file",
+              "size": 413
+            },
+            {
+              "name": "23 Autumn.ini",
+              "type": "file",
+              "size": 570
+            },
+            {
+              "name": "24 Cherry Blossom.ini",
+              "type": "file",
+              "size": 530
+            },
+            {
+              "name": "25 Underwater.ini",
+              "type": "file",
+              "size": 583
+            },
+            {
+              "name": "26 Desert Heat.ini",
+              "type": "file",
+              "size": 592
+            },
+            {
+              "name": "27 Lava World.ini",
+              "type": "file",
+              "size": 715
+            },
+            {
+              "name": "28 Toxic Waste.ini",
+              "type": "file",
+              "size": 563
+            },
+            {
+              "name": "29 Haunted Night.ini",
+              "type": "file",
+              "size": 593
+            },
+            {
+              "name": "30 Enchanted Forest.ini",
+              "type": "file",
+              "size": 667
+            },
+            {
+              "name": "31 Candy Land.ini",
+              "type": "file",
+              "size": 573
+            },
+            {
+              "name": "32 Deep Space.ini",
+              "type": "file",
+              "size": 479
+            },
+            {
+              "name": "33 Alien Planet.ini",
+              "type": "file",
+              "size": 573
+            },
+            {
+              "name": "34 Sunrise Mist.ini",
+              "type": "file",
+              "size": 559
+            },
+            {
+              "name": "35 Rainbow Shower.ini",
+              "type": "file",
+              "size": 483
+            },
+            {
+              "name": "36 Oil Painting.ini",
+              "type": "file",
+              "size": 266
+            },
+            {
+              "name": "37 Pocket Console.ini",
+              "type": "file",
+              "size": 254
+            },
+            {
+              "name": "38 Heat Vision.ini",
+              "type": "file",
+              "size": 211
+            },
+            {
+              "name": "39 Hologram.ini",
+              "type": "file",
+              "size": 346
+            },
+            {
+              "name": "40 Digital Rain.ini",
+              "type": "file",
+              "size": 232
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Soundboard",
+      "type": "dir",
+      "children": [
+        {
+          "name": "catalog.json",
+          "type": "file",
+          "size": 5170
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 318
+        },
+        {
+          "name": "Soundboard.cs",
+          "type": "file",
+          "size": 22516
+        },
+        {
+          "name": "TextToSpeech.cs",
+          "type": "file",
+          "size": 5492
+        }
+      ]
+    },
+    {
+      "name": "Themes",
+      "type": "dir",
+      "children": [
+        {
+          "name": "Files",
+          "type": "dir",
+          "children": [
+            {
+              "name": "baggz.json",
+              "type": "file",
+              "size": 21916
+            },
+            {
+              "name": "bark.json",
+              "type": "file",
+              "size": 46346
+            },
+            {
+              "name": "buddies.json",
+              "type": "file",
+              "size": 9484
+            },
+            {
+              "name": "burger.json",
+              "type": "file",
+              "size": 14874
+            },
+            {
+              "name": "clickbait.json",
+              "type": "file",
+              "size": 8927
+            },
+            {
+              "name": "cyclone.json",
+              "type": "file",
+              "size": 13113
+            },
+            {
+              "name": "destiny.json",
+              "type": "file",
+              "size": 23172
+            },
+            {
+              "name": "developer.json",
+              "type": "file",
+              "size": 17061
+            },
+            {
+              "name": "dino.json",
+              "type": "file",
+              "size": 30721
+            },
+            {
+              "name": "elixir.json",
+              "type": "file",
+              "size": 20932
+            },
+            {
+              "name": "flowmidnight.json",
+              "type": "file",
+              "size": 13649
+            },
+            {
+              "name": "flowmidnightog.json",
+              "type": "file",
+              "size": 12970
+            },
+            {
+              "name": "flowmidnightui.json",
+              "type": "file",
+              "size": 13823
+            },
+            {
+              "name": "golden.json",
+              "type": "file",
+              "size": 13962
+            },
+            {
+              "name": "hansolo.json",
+              "type": "file",
+              "size": 19779
+            },
+            {
+              "name": "hyperion.json",
+              "type": "file",
+              "size": 13530
+            },
+            {
+              "name": "illusion.json",
+              "type": "file",
+              "size": 11620
+            },
+            {
+              "name": "jewel.json",
+              "type": "file",
+              "size": 47170
+            },
+            {
+              "name": "keyboard.json",
+              "type": "file",
+              "size": 15698
+            },
+            {
+              "name": "magma.json",
+              "type": "file",
+              "size": 10890
+            },
+            {
+              "name": "morphine.json",
+              "type": "file",
+              "size": 15537
+            },
+            {
+              "name": "nugget.json",
+              "type": "file",
+              "size": 9212
+            },
+            {
+              "name": "nxo.json",
+              "type": "file",
+              "size": 15490
+            },
+            {
+              "name": "nxowide.json",
+              "type": "file",
+              "size": 16040
+            },
+            {
+              "name": "order.txt",
+              "type": "file",
+              "size": 419
+            },
+            {
+              "name": "p4.json",
+              "type": "file",
+              "size": 14864
+            },
+            {
+              "name": "phantom.json",
+              "type": "file",
+              "size": 13464
+            },
+            {
+              "name": "qubit.json",
+              "type": "file",
+              "size": 17597
+            },
+            {
+              "name": "r3.json",
+              "type": "file",
+              "size": 14055
+            },
+            {
+              "name": "sakura.json",
+              "type": "file",
+              "size": 17092
+            },
+            {
+              "name": "selenite.json",
+              "type": "file",
+              "size": 12355
+            },
+            {
+              "name": "seralyth.json",
+              "type": "file",
+              "size": 18257
+            },
+            {
+              "name": "shibadark.json",
+              "type": "file",
+              "size": 16857
+            },
+            {
+              "name": "shibagenesis.json",
+              "type": "file",
+              "size": 12515
+            },
+            {
+              "name": "shibagold.json",
+              "type": "file",
+              "size": 14232
+            },
+            {
+              "name": "shirts.json",
+              "type": "file",
+              "size": 7689
+            },
+            {
+              "name": "silliness.json",
+              "type": "file",
+              "size": 23789
+            },
+            {
+              "name": "simplicity.json",
+              "type": "file",
+              "size": 11942
+            },
+            {
+              "name": "spectral.json",
+              "type": "file",
+              "size": 21327
+            },
+            {
+              "name": "spmidnight.json",
+              "type": "file",
+              "size": 18346
+            },
+            {
+              "name": "stupid.json",
+              "type": "file",
+              "size": 14915
+            },
+            {
+              "name": "untitled.json",
+              "type": "file",
+              "size": 17684
+            },
+            {
+              "name": "untitledui.json",
+              "type": "file",
+              "size": 23810
+            },
+            {
+              "name": "vivid.json",
+              "type": "file",
+              "size": 19191
+            },
+            {
+              "name": "vividv2.json",
+              "type": "file",
+              "size": 149198
+            },
+            {
+              "name": "xyfer.json",
+              "type": "file",
+              "size": 10469
+            },
+            {
+              "name": "zloth.json",
+              "type": "file",
+              "size": 16425
+            }
+          ]
+        },
+        {
+          "name": "README.md",
+          "type": "file",
+          "size": 2714
+        },
+        {
+          "name": "ThemeFile.cs",
+          "type": "file",
+          "size": 3270
+        },
+        {
+          "name": "ThemeJson.cs",
+          "type": "file",
+          "size": 8290
+        },
+        {
+          "name": "ThemeLibrary.cs",
+          "type": "file",
+          "size": 2599
+        },
+        {
+          "name": "ThemeRenderer.cs",
+          "type": "file",
+          "size": 32924
+        }
+      ]
+    },
+    {
+      "name": "MenuController.cs",
+      "type": "file",
+      "size": 24160
+    },
+    {
+      "name": "Plugin.cs",
+      "type": "file",
+      "size": 3192
+    },
+    {
+      "name": "README.md",
+      "type": "file",
+      "size": 4713
+    }
+  ],
+  "releases": [
+    {
+      "version": "v0.1.0",
+      "name": "Flow 0.1.0",
+      "date": "2026-12-23",
+      "latest": true,
+      "download": "https://discord.gg/88yM9pP4EU",
+      "download_label": "Get Flow on Discord",
+      "notes": [
+        "Three menus from one set of buttons: the in-game hand menu, a laser-pointer Deck OS, and a PC window on Tab.",
+        "48 hand-menu themes. Everyone in your private lobby sees your theme.",
+        "40 GTFX shader looks, from Ultra Realism to Neon City. F6 toggles, F7/F8 change look.",
+        "Mini Games: monster hunt with 1 Monster, 2 Monsters, Shapeshifter and Infection modes, across the Backrooms and 22 maps.",
+        "Don't Splash: a 7-round crossing game on three maps, with a shark in the deep water.",
+        "Gruesome: an optional gore mod, off by default.",
+        "A soundboard that plays through your voice in private lobbies.",
+        "Offline and private lobbies only. Joining a public lobby turns everything off."
+      ]
+    }
+  ]
+}

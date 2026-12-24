@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ â Flow</title>
+<meta name="description" content="Common questions about Flow, a mod menu for Gorilla Tag: what you need, how to install, updates and safety.">
+<meta name="theme-color" content="#101114">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=16">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="ndot"></span>Flow</a>
+  <nav class="links" aria-label="Main">
+    <a href="/mods">Mods</a>
+    <a href="/guides">Guides</a>
+    <a href="/#shaders">Shaders</a>
+    <a href="/faq">FAQ</a>
+    <a href="/status"><span class="stdot"></span>Status</a>
+  </nav>
+  <div class="right">
+    <a class="ghost" href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>
+    <a class="pri" href="/files">Download</a>
+  </div>
+  <details class="burger"><summary aria-label="Open menu"><span></span></summary>
+    <div class="bpanel">
+      <a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/#shaders">Shaders</a><a href="/faq">FAQ</a><a href="/status"><span class="stdot"></span>Status</a><a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a><a href="/files">Download</a>
+    </div></details>
+</header>
+
+<main class="pwrap faq">
+  <p class="peyebrow">FAQ</p>
+  <h1 class="ph1">Questions, answered</h1>
+  <p class="psub">The things people ask before and after installing Flow. Still stuck? The Discord is the fastest way to reach us.</p>
+
+  <div class="faq-list">
+    <details open>
+      <summary>What is Flow?</summary>
+      <div class="faq-a"><p>Flow is a mod menu for Gorilla Tag. It gives you one set of features in three places: a window on your PC (Tab), a laser-pointer "Deck OS" panel in VR (Q), and a menu held in your hand (W). It runs on BepInEx.</p></div>
+    </details>
+    <details>
+      <summary>What do I need to run it?</summary>
+      <div class="faq-a"><p>Gorilla Tag on PC through Steam, and BepInEx 5. That's it â drop the file into <code>BepInEx/plugins</code> and launch the game. The <a href="/guides">guides</a> walk through it step by step.</p></div>
+    </details>
+    <details>
+      <summary>How do I install it?</summary>
+      <div class="faq-a"><p>Download the latest build from the <a href="/files">downloads page</a>, unzip it, and put the file in <code>Gorilla Tag/BepInEx/plugins</code>. Full walkthrough in <a href="/guides">Getting started</a>.</p></div>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <div class="faq-a"><p>Yes. Flow is shared through the <a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>, and updates are free.</p></div>
+    </details>
+    <details>
+      <summary>Can I get banned for using this?</summary>
+      <div class="faq-a"><p>Flow is built to run only offline and in your own private lobbies. Joining a public lobby turns everything off. Keep it to private and offline play and you're keeping it to yourself â don't take it into public rooms with other people.</p></div>
+    </details>
+    <details>
+      <summary>Does it work in public lobbies?</summary>
+      <div class="faq-a"><p>No, by design. The moment you join a public room, Flow shuts its features off. It's made for messing around in private lobbies with friends and for solo offline play.</p></div>
+    </details>
+    <details>
+      <summary>What happens when Gorilla Tag updates?</summary>
+      <div class="faq-a"><p>We update Flow after each Gorilla Tag update. Check the <a href="/status"><span class="stdot" style="display:inline-block;vertical-align:1px"></span> Status</a> page to see whether the current build is ready, then re-download from Discord if needed.</p></div>
+    </details>
+    <details>
+      <summary>I installed it and something's not working.</summary>
+      <div class="faq-a"><p>Make sure BepInEx 5 is installed and that the file is in <code>BepInEx/plugins</code>, then check <a href="/guides">Known problems</a> in the guides. If it's still off, ask in the <a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a> â that's the quickest fix.</p></div>
+    </details>
+  </div>
+
+  <footer class="pfoot">
+    <span>Flow is not made by or affiliated with Another Axiom.</span>
+    <nav class="pfl"><a href="/terms">Terms</a><a href="/">flow-menu.com</a></nav>
+  </footer>
+</main>
+
+<script>(function(){var p=(location.pathname.replace(/\/+$/,'')||'/');document.querySelectorAll('.nav .links a,.bpanel a').forEach(function(a){if(a.getAttribute('href')===p)a.classList.add('on');});})();</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b6181c1105054a2b9989766361c45b0b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

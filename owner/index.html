@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="robots" content="noindex">
+<title>Flow owner</title>
+<link rel="icon" type="image/webp" href="/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/owner/panel.css">
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true"></div>
+
+<!-- LOGIN GATE (shown when there's no session) -->
+<main id="gate-root" class="hide">
+  <div class="gate">
+    <div class="mark"><img src="/logo.webp" alt="" width="40" height="40">Flow</div>
+    <h1>Owner page</h1>
+    <p>Manage who has a role in Flow, what they can do, and see what they have been up to.</p>
+    <a class="btn hot" href="/owner/login">Log in with Discord</a>
+    <p style="font-size:15px">Only Discord accounts set as an owner can get in.</p>
+  </div>
+</main>
+
+<!-- DENIED (logged in but not an owner / admin) -->
+<main id="denied-root" class="hide">
+  <div class="gate">
+    <div class="mark"><img src="/logo.webp" alt="" width="40" height="40">Flow</div>
+    <h1 class="no">No access</h1>
+    <p>You're signed in as <b id="denied-who"></b> but this Discord account isn't an owner or admin of Flow.</p>
+    <a class="btn" href="/owner/logout">Sign out</a>
+  </div>
+</main>
+
+<!-- AUTHENTICATED PANEL -->
+<main id="panel-root" class="hide">
+
+  <header class="top">
+    <div class="mark"><img src="/logo.webp" alt="" width="36" height="36">Flow</div>
+    <div class="who">
+      <span id="who-name">—</span>
+      <a href="/owner/logout">Sign out</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Owner</h1>
+      <p>Who has a role, what Flow allows, and what has happened. Changes are live.</p>
+    </div>
+  </section>
+
+  <div id="banner-slot"></div>
+
+  <div class="cols">
+
+    <!-- LEFT COLUMN: people + rules -->
+    <section>
+
+      <h2>People</h2>
+      <div class="addrow">
+        <input id="add-input" type="text" placeholder="Discord ID or username#tag" autocomplete="off">
+        <button id="add-btn" class="hot">Add</button>
+      </div>
+      <ul id="people-list"><li class="empty"><span class="skel"></span></li></ul>
+
+      <h2 style="margin-top:36px">Rules</h2>
+      <div class="rules-card">
+        <ul id="rules-list"><li class="empty"><span class="skel"></span></li></ul>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: quick stats + readme -->
+    <aside class="side">
+      <section class="rules-card" style="padding:20px">
+        <h2 style="margin-bottom:12px">At a glance</h2>
+        <ul id="stats-list">
+          <li class="rule" style="padding:10px 0"><div><b>Owners</b></div><span id="stat-owners" class="soft">—</span></li>
+          <li class="rule" style="padding:10px 0"><div><b>Admins</b></div><span id="stat-admins" class="soft">—</span></li>
+          <li class="rule" style="padding:10px 0"><div><b>Members</b></div><span id="stat-members" class="soft">—</span></li>
+          <li class="rule" style="padding:10px 0"><div><b>Events today</b></div><span id="stat-today" class="soft">—</span></li>
+          <li class="rule" style="padding:10px 0"><div><b>Denied today</b></div><span id="stat-denied" class="soft">—</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- LOG: full-width -->
+    <section>
+      <div class="loghead">
+        <h2>Activity</h2>
+        <input id="log-search" type="search" placeholder="Search by who, what, result">
+      </div>
+      <section class="log">
+        <ul id="log-list"><li class="empty"><span class="skel"></span></li></ul>
+      </section>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- ROLE / CONFIRM DIALOG -->
+<dialog id="role-dlg">
+  <h2 id="dlg-title">Change role</h2>
+  <p id="dlg-sub" class="soft"></p>
+  <fieldset id="dlg-picks">
+    <legend>Role</legend>
+    <label class="pick"><input type="radio" name="role" value="owner"><span><b>Owner</b><span>Everything, including giving roles.</span></span></label>
+    <label class="pick"><input type="radio" name="role" value="admin"><span><b>Admin</b><span>Change rules and act on people, no role changes.</span></span></label>
+    <label class="pick"><input type="radio" name="role" value="member"><span><b>Member</b><span>Normal player. No panel access.</span></span></label>
+  </fieldset>
+  <p id="dlg-err" class="ferr hide"></p>
+  <div class="end">
+    <button id="dlg-cancel">Cancel</button>
+    <button id="dlg-ok" class="hot">Save</button>
+  </div>
+</dialog>
+
+<!-- REMOVE / DESTRUCTIVE CONFIRM -->
+<dialog id="confirm-dlg">
+  <h2 id="confirm-title">Remove person</h2>
+  <p id="confirm-sub" class="soft"></p>
+  <p id="confirm-err" class="ferr hide"></p>
+  <div class="end">
+    <button id="confirm-cancel">Cancel</button>
+    <button id="confirm-ok" class="fill">Remove</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/owner/panel.js"></script>
+</body>
+</html>

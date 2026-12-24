@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow â files &amp; releases</title>
+<meta name="description" content="Browse Flow's files and download the latest release. A BepInEx mod menu for Gorilla Tag.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="Flow â files &amp; releases">
+<meta property="og:description" content="Browse Flow's files and download the latest release.">
+<meta property="og:image" content="https://flow-menu.com/maps/beach/03.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Arimo:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--panel:#14161d;--panel2:#191c24;--line:#262a34;--line2:#30354180;--text:#f1f1ee;--dim:#a4a7ae;--dim2:#8b8f98;--acc:#6ea0ff;--acc2:#8a7bff;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}a:hover{color:#fff}
+img{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{width:min(1300px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 14px #6ea0ff80}
+.top nav{display:flex;gap:26px;font-size:15px;color:var(--dim)}.top nav a:hover{color:#fff}.top nav .on{color:#fff}
+
+/* banner */
+.banner{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--panel);padding:44px;margin-top:6px}
+.banner::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff08,transparent 42%)}
+.banner>*{position:relative}
+.bn-logo{display:flex;align-items:center;gap:13px}
+.bn-logo .mk{font-size:clamp(40px,6.5vw,70px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#fff}
+.bn-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 16px #6ea0ff66;flex:none}
+.bn-tag{margin-top:16px;font-size:clamp(16px,2vw,20px);color:#d6dcea;max-width:40em}
+.bn-row{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.pri{background:#f1f1ee;color:#101114}.btn.pri:hover{background:#e4e4df;color:#101114}
+.btn.ghost{border:1px solid #ffffff2b;background:transparent;color:#fff}.btn.ghost:hover{background:#ffffff12}
+.bn-stats{display:flex;gap:26px;margin-left:auto;align-self:flex-end}
+.bn-stats div{text-align:right}.bn-stats b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}.bn-stats span{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:24px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.card-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim);background:#ffffff05}
+.card-h .t{color:#fff;font-weight:600}
+.card-h svg{flex:none}
+
+/* file browser */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:14.5px}
+.crumb button{color:var(--acc);font-weight:600}.crumb button:hover{text-decoration:underline}
+.crumb span{color:var(--dim2)}
+.flist{list-style:none;padding:0}
+.flist li{border-top:1px solid var(--line)}
+.flist li:first-child{border-top:0}
+.flist button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 16px;font-size:14.5px}
+.flist button:hover{background:#ffffff0a}
+.flist .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flist .sz{color:var(--dim2);font-size:12.5px;font-family:var(--mono)}
+.ic{width:17px;height:17px;flex:none}
+.ic.dir{color:#7fa6ff}.ic.file{color:#8b93a4}
+.empty{padding:40px 16px;text-align:center;color:var(--dim)}
+
+/* code view */
+.code-h{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px;background:#ffffff05}
+.code-h .path{font-family:var(--mono);color:#cdd3df;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-h .meta{color:var(--dim2);font-family:var(--mono);font-size:12.5px}
+.code-wrap{max-height:620px;overflow:auto}
+table.code{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13px;line-height:1.65}
+table.code td{padding:0 16px;vertical-align:top;white-space:pre}
+table.code td.ln{text-align:right;color:#565c6a;user-select:none;width:1%;padding:0 14px 0 18px;border-right:1px solid var(--line);position:sticky;left:0;background:var(--panel)}
+table.code td.src{color:#d7dce6;padding-left:18px;width:100%}
+.md{padding:22px 26px;line-height:1.7}
+.md :is(h1,h2,h3){letter-spacing:-.02em;margin:1.4em 0 .5em;line-height:1.25}
+.md h1{font-size:28px;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.md h2{font-size:22px;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.md h3{font-size:18px}
+.md :first-child{margin-top:0}
+.md p,.md ul,.md ol,.md table,.md pre{margin:.85em 0}
+.md ul,.md ol{padding-left:1.5em}.md li{margin:.25em 0}
+.md a{color:var(--acc);font-weight:500}.md a:hover{text-decoration:underline}
+.md code{font-family:var(--mono);font-size:.88em;background:#ffffff12;padding:2px 6px;border-radius:5px}
+.md pre{background:#0d1017;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}
+.md pre code{background:none;padding:0;font-size:12.5px;line-height:1.6;color:#d7dce6}
+.md table{border-collapse:collapse;font-size:14.5px;display:block;overflow:auto}
+.md th,.md td{border:1px solid var(--line);padding:7px 13px;text-align:left}
+.md th{background:#ffffff08;font-weight:600}
+.md blockquote{border-left:3px solid var(--acc);padding-left:14px;color:var(--dim)}
+.md hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+
+/* right column */
+.side{display:flex;flex-direction:column;gap:24px}
+.rel-notes{padding:16px 18px}
+.rel-notes h3{font-size:15px;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rel-notes ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px}
+.rel-notes li{position:relative;padding-left:20px;font-size:14px;color:#cfd4de;line-height:1.5}
+.rel-notes li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.rel-card{padding:18px}
+.rel-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:7px;font-size:12.5px;font-weight:600;font-family:var(--mono)}
+.tag.latest{background:#1d3a2a;color:#5fd99a;border:1px solid #2a5a40}
+.tag.ver{background:#ffffff10;color:#cdd3df;border:1px solid var(--line)}
+.rel-date{color:var(--dim2);font-size:13px;margin:6px 0 16px}
+.rel-card .btn.pri{width:100%;justify-content:center;height:44px}
+.rel-sub{margin-top:11px;font-size:12px;color:var(--dim2);text-align:center;line-height:1.45}
+
+/* releases (bottom) */
+.releases{margin-top:38px;scroll-margin-top:16px}
+.rel-head{margin-bottom:20px}
+.rel-head h2{font-size:27px}
+.rel-head p{color:var(--dim);margin-top:7px;max-width:52em}
+.rel-block{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin-bottom:18px}
+.rel-block.cur{border-color:#2a5a40}
+.rel-bhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 11px;padding:15px 20px;border-bottom:1px solid var(--line);background:#ffffff05}
+.rel-bhead .nm{font-size:17px;font-weight:600}
+.rel-bhead .d{color:var(--dim2);font-size:13.5px;margin-left:auto}
+.rel-body{display:grid;grid-template-columns:1fr 1fr}
+.rel-col{padding:18px 20px}
+.rel-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim2);margin-bottom:13px}
+.rel-col.notes{border-right:1px solid var(--line)}
+.rel-col.notes ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.rel-col.notes li{position:relative;padding-left:18px;font-size:14px;color:#cfd4de;line-height:1.5}
+.rel-col.notes li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:2px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.assets{display:flex;flex-direction:column;gap:10px}
+.asset{display:flex;align-items:center;gap:13px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#ffffff05}
+.asset .ai{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#ffffff0c;color:#9fb6ff}
+.asset .at{flex:1;min-width:0}
+.asset .an{font-family:var(--mono);font-size:14px;font-weight:500}
+.asset .ad{font-size:12.5px;color:var(--dim2);margin-top:2px}
+.asset .ab{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:9px;background:#f1f1ee;color:#101114;font-weight:600;font-size:13px}
+.asset .ab:hover{background:#e4e4df;color:#101114}
+@media (max-width:620px){.rel-body{grid-template-columns:1fr}.rel-col.notes{border-right:0;border-bottom:1px solid var(--line)}}
+
+footer{padding:40px 0 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:900px){
+  .wrap{width:calc(100% - 32px)}
+  .grid{grid-template-columns:1fr}
+  .banner{padding:32px 24px}
+  .bn-stats{margin-left:0;align-self:flex-start;margin-top:22px}
+  .top nav a:not(.on){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:14px;z-index:60;width:min(1180px,100% - 28px);margin:14px auto 0;display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border:1px solid #ffffff14;border-radius:15px;background:#14161bd9;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav .nbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;color:#fff;flex:none}
+.nav .ndot{display:none}
+.nav .nlinks{display:flex;align-items:center;gap:2px;margin-right:auto;min-width:0}
+.nav .nlinks a{padding:8px 12px;border-radius:9px;font-size:14.5px;color:var(--dim);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.nav .nlinks a:hover{color:#fff;background:#ffffff0c}
+.nav .nlinks a.on{color:#fff;background:#ffffff12}
+.nav .stdot{width:7px;height:7px;border-radius:50%;background:#46d08a;box-shadow:0 0 7px #46d08a99;flex:none}
+.nav .nright{display:flex;align-items:center;gap:8px;flex:none}
+.nav .nright .ghost{padding:9px 14px;border-radius:10px;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.nav .nright .ghost:hover{background:#ffffff12}
+.nav .nright .pri{padding:9px 15px;border-radius:10px;background:#f1f1ee;color:#101114;font-weight:600;font-size:14px;text-decoration:none}
+.nav .nright .pri:hover{background:#e4e4df;color:#101114}
+.nav .burger{display:none}
+@media(max-width:860px){.nav{gap:10px;padding-left:15px}.nav .nlinks,.nav .nright .ghost{display:none}.nav .burger{display:block;position:relative;margin-left:auto}.nav .burger>summary{list-style:none;width:40px;height:38px;border:1px solid #ffffff1f;border-radius:10px;display:grid;place-items:center;cursor:pointer}.nav .burger>summary::-webkit-details-marker{display:none}.nav .burger>summary span,.nav .burger>summary span::before,.nav .burger>summary span::after{width:16px;height:2px;background:#fff;display:block;position:relative}.nav .burger>summary span::before,.nav .burger>summary span::after{content:"";position:absolute;left:0}.nav .burger>summary span::before{top:-5px}.nav .burger>summary span::after{top:5px}.nav .burger[open]>summary span{background:transparent}.bpanel{position:absolute;right:0;top:48px;width:210px;background:#181a20;border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;box-shadow:0 20px 50px #0009}.bpanel a{padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-size:15px;display:flex;align-items:center;gap:8px}.bpanel a:hover{background:#ffffff0d}}
+</style>
+<header class="nav">
+  <a class="nbrand" href="/"><span class="ndot"></span>Flow</a>
+  <nav class="nlinks" aria-label="Main">
+    <a href="/mods">Mods</a>
+    <a href="/guides">Guides</a>
+    <a href="/#shaders">Shaders</a>
+    <a href="/faq">FAQ</a>
+    <a href="/status"><span class="stdot"></span>Status</a>
+  </nav>
+  <div class="nright">
+    <a class="ghost" href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a>
+    <a class="pri" href="/files#releases">Download</a>
+  </div>
+  <details class="burger"><summary aria-label="Open menu"><span></span></summary>
+    <div class="bpanel">
+      <a href="/mods">Mods</a><a href="/guides">Guides</a><a href="/#shaders">Shaders</a><a href="/faq">FAQ</a><a href="/status"><span class="stdot"></span>Status</a><a href="https://discord.gg/88yM9pP4EU" target="_blank" rel="noopener">Discord</a><a href="/files#releases">Download</a>
+    </div></details>
+</header>
+
+<main class="wrap">
+  <section class="banner" id="banner">
+    <div class="bn-logo"><span class="bn-dot"></span><span class="mk">Flow</span></div>
+    <p class="bn-tag" id="bn-tag"></p>
+    <div class="bn-row">
+      <a class="btn pri" id="bn-dl" href="#releases"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>Download</span></a>
+      <a class="btn ghost" href="/#install">How to install</a>
+      <div class="bn-stats" id="bn-stats"></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="files-card">
+        <div class="card-h">
+          <svg class="ic dir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span class="t">Files</span>
+          <div class="crumb" id="crumb" style="margin-left:6px"></div>
+          <button id="lic-link" title="The Flow License" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#ffffff0d;border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6l7 2-3 7a4 4 0 0 1-8 0L5 8zM3 21h18M8 8l-3 7M16 8l3 7"/></svg>License</button>
+        </div>
+        <div id="browser"></div>
+      </section>
+      <section class="card" id="readme-card" style="margin-top:24px">
+        <div class="card-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4zM14 4v6h6"/></svg>
+          <span class="t">README.md</span>
+        </div>
+        <div class="md" id="readme"></div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <div class="rel-notes">
+          <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6l3-2 3 2V2M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1.5.87L12 17l-6.5 3.87A1 1 0 0 1 4 20z"/></svg><span>Latest release notes</span></h3>
+          <ul id="rel-notes"></ul>
+        </div>
+        <div class="rel-card" id="rel-card" style="border-top:1px solid var(--line)"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="releases" id="releases">
+    <div class="rel-head">
+      <h2>Releases</h2>
+      <p>Download the latest build, or an older one. Each release is shared through the Flow Discord.</p>
+    </div>
+    <div id="rel-list"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Flow is not made by or affiliated with Another Axiom.</span>
+  <nav class="pfl"><a href="/terms">Terms</a><a href="/">flow-menu.com</a></nav>
+</footer>
+
+<script>
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kb = n => n<1024 ? n+" B" : (n/1024).toFixed(n<10240?1:0)+" KB";
+let META, CUR=[];   // CUR = current folder path parts
+
+fetch('/files-meta.json').then(r=>r.json()).then(m=>{
+  META=m;
+  $('#bn-tag').textContent = m.repo.tagline;
+  const s=m.repo.stats;
+  $('#bn-stats').innerHTML = [['files',s.files],['themes',s.themes],['shaders',s.shaders]]
+    .map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  releases(m.releases);
+  render();
+  loadFile('README.md', $('#readme'), true);
+  const lic = m.tree.find(n=>n.name==='LICENSE.md');
+  $('#lic-link').onclick = ()=>{ CUR=[]; openFile('LICENSE.md', lic?lic.size:0); $('#files-card').scrollIntoView({behavior:'smooth',block:'start'}); };
+});
+
+/* ---------- file browser ---------- */
+function nodeAt(parts){ let list=META.tree; for(const p of parts){ const d=list.find(n=>n.type==='dir'&&n.name===p); if(!d) return null; list=d.children; } return list; }
+function render(){
+  const list = nodeAt(CUR) || META.tree;
+  // breadcrumb
+  const cb=$('#crumb'); let html=`<button data-i="-1">Flow</button>`;
+  CUR.forEach((p,i)=>{ html+=`<span>/</span><button data-i="${i}">${esc(p)}</button>`; });
+  cb.innerHTML=html;
+  cb.querySelectorAll('button').forEach(b=>b.onclick=()=>{ CUR=CUR.slice(0,+b.dataset.i+1); render(); });
+  // list
+  const b=$('#browser');
+  if(!list.length){ b.innerHTML=`<p class="empty">Nothing here.</p>`; return; }
+  b.innerHTML=`<ul class="flist">${list.map((n,i)=>{
+    if(n.type==='dir') return `<li><button data-d="${i}"><svg class="ic dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nm">${esc(n.name)}</span></button></li>`;
+    return `<li><button data-f="${i}"><svg class="ic file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h8l6 6v12H5zM13 3v6h6"/></svg><span class="nm">${esc(n.name)}</span><span class="sz">${kb(n.size)}</span></button></li>`;
+  }).join('')}</ul>`;
+  b.querySelectorAll('[data-d]').forEach(btn=>btn.onclick=()=>{ CUR=[...CUR,list[+btn.dataset.d].name]; render(); });
+  b.querySelectorAll('[data-f]').forEach(btn=>btn.onclick=()=>openFile([...CUR,list[+btn.dataset.f].name].join('/'), list[+btn.dataset.f].size));
+}
+
+function openFile(path, size){
+  const b=$('#browser');
+  const isMd = path.toLowerCase().endsWith('.md');
+  b.innerHTML=`<div class="code-h"><button class="btn-back" style="color:var(--acc);font-weight:600">â Files</button><span class="path">${esc(path)}</span><span class="meta">${kb(size)}</span><a class="meta" href="/src/${path.split('/').map(encodeURIComponent).join('/')}" style="color:var(--acc)">raw</a></div><div id="fileview"${isMd?'':' class="code-wrap"'}><p class="empty">Loadingâ¦</p></div>`;
+  b.querySelector('.btn-back').onclick=()=>render();
+  loadFile(path, $('#fileview'), isMd);
+}
+
+function loadFile(path, el, asMd){
+  fetch('/src/'+path.split('/').map(encodeURIComponent).join('/')).then(r=>r.text()).then(t=>{
+    if(asMd){ el.className='md'; el.innerHTML=markdown(t); wireLinks(el); }
+    else{
+      const lines=t.replace(/\n$/,'').split('\n');
+      el.innerHTML=`<table class="code"><tbody>${lines.map((ln,i)=>`<tr><td class="ln">${i+1}</td><td class="src">${esc(ln)||' '}</td></tr>`).join('')}</tbody></table>`;
+    }
+  }).catch(()=>{ el.innerHTML=`<p class="empty">Couldn't load this file.</p>`; });
+}
+// internal .md links in the browser open in the browser
+function wireLinks(el){ el.querySelectorAll('a[data-rel]').forEach(a=>a.onclick=e=>{e.preventDefault();openFile(a.dataset.rel,0);}); }
+
+/* ---------- releases ---------- */
+const DL_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>`;
+const FILE_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h8l6 6v12H5zM13 3v6h6"/></svg>`;
+function assetsOf(r){
+  return r.assets && r.assets.length ? r.assets : [
+    {name:'Flow-source.zip', note:'Full source code'},
+    {name:'Flow.dll', note:'The mod â drop into BepInEx/plugins'},
+  ];
+}
+function releases(rel){
+  const latest = rel.find(r=>r.latest) || rel[0];
+  // sidebar: latest notes + a button that drops you to the releases list
+  $('#rel-notes').innerHTML = latest.notes.map(n=>`<li>${esc(n)}</li>`).join('');
+  $('#rel-card').innerHTML =
+    `<div class="rel-top"><span class="tag latest">â latest</span><span class="tag ver">${esc(latest.version)}</span></div>
+     <div class="rel-date">${esc(latest.name)} Â· ${fdate(latest.date)}</div>
+     <a class="btn pri" href="#releases">${DL_ICON}<span>Releases</span></a>
+     <p class="rel-sub">Put the file in <code class="mono">BepInEx/plugins</code>. Offline &amp; private lobbies only.</p>`;
+  // bottom: every release with its files
+  $('#rel-list').innerHTML = rel.map(r=>{
+    const dl = r.download || '#';
+    const assets = assetsOf(r).map(a=>
+      `<div class="asset"><span class="ai">${FILE_ICON}</span><span class="at"><div class="an">${esc(a.name)}</div><div class="ad">${esc(a.note||'')}</div></span><a class="ab" href="${esc(dl)}" rel="noopener">${DL_ICON}Download</a></div>`).join('');
+    return `<div class="rel-block ${r.latest?'cur':''}">
+      <div class="rel-bhead"><span class="nm">${esc(r.name)}</span>${r.latest?'<span class="tag latest">â latest</span>':''}<span class="tag ver">${esc(r.version)}</span><span class="d">${fdate(r.date)}</span></div>
+      <div class="rel-body">
+        <div class="rel-col notes"><h4>Release notes</h4><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+        <div class="rel-col"><h4>Files</h4><div class="assets">${assets}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function fdate(s){ try{ return new Date(s+'T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}); }catch(e){ return s; } }
+
+/* ---------- tiny markdown ---------- */
+function markdown(src){
+  src=src.replace(/\r/g,'');
+  const lines=src.split('\n'); let out=[], i=0;
+  const inline=t=>esc(t)
+    .replace(/`([^`]+)`/g,(m,c)=>`<code>${c}</code>`)
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,txt,href)=>{
+      const internal=!/^https?:|^#|^\//.test(href)&&/\.(md|cs|json|ini|txt)$/i.test(href);
+      return internal?`<a data-rel="${esc(href)}" href="#">${txt}</a>`:`<a href="${esc(href)}"${/^https?:/.test(href)?' rel="noopener"':''}>${txt}</a>`;
+    });
+  while(i<lines.length){
+    let l=lines[i];
+    if(/^```/.test(l)){ let buf=[]; i++; while(i<lines.length&&!/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
+    let h=l.match(/^(#{1,6})\s+(.*)/); if(h){ const n=Math.min(h[1].length,3); out.push(`<h${n}>${inline(h[2])}</h${n}>`); i++; continue; }
+    if(/^(-{3,}|\*{3,})\s*$/.test(l)){ out.push('<hr>'); i++; continue; }
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])){
+      const row=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const head=row(l); i+=2; const body=[];
+      while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){ body.push(row(lines[i])); i++; }
+      out.push(`<table><thead><tr>${head.map(c=>`<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue;
+    }
+    if(/^\s*[-*]\s+/.test(l)){ const items=[]; while(i<lines.length&&/^\s*[-*]\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*[-*]\s+/,'')); i++; } out.push(`<ul>${items.map(t=>`<li>${inline(t)}</li>`).join('')}</ul>`); continue; }
+    if(/^\s*\d+\.\s+/.test(l)){ const items=[]; while(i<lines.length&&/^\s*\d+\.\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*\d+\.\s+/,'')); i++; } out.push(`<ol>${items.map(t=>`<li>${inline(t)}</li>`).join('')}</ol>`); continue; }
+    if(/^>\s?/.test(l)){ const buf=[]; while(i<lines.length&&/^>\s?/.test(lines[i])){ buf.push(lines[i].replace(/^>\s?/,'')); i++; } out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`); continue; }
+    if(l.trim()===''){ i++; continue; }
+    const buf=[l]; i++; while(i<lines.length&&lines[i].trim()!==''&&!/^(#{1,6}\s|```|\s*[-*]\s|\s*\d+\.\s|>\s?|\s*\|)/.test(lines[i])){ buf.push(lines[i]); i++; }
+    out.push(`<p>${inline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b6181c1105054a2b9989766361c45b0b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

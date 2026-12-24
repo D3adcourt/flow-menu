@@ -1,0 +1,18 @@
+﻿{
+    "version":  "v0.1.0",
+    "name":  "Flow 0.1.0",
+    "date":  "2026-12-23",
+    "latest":  true,
+    "download":  "https://discord.gg/88yM9pP4EU",
+    "download_label":  "Get Flow on Discord",
+    "notes":  [
+                  "Three menus from one set of buttons: the in-game hand menu, a laser-pointer Deck OS, and a PC window on Tab.",
+                  "48 hand-menu themes. Everyone in your private lobby sees your theme.",
+                  "40 GTFX shader looks, from Ultra Realism to Neon City. F6 toggles, F7/F8 change look.",
+                  "Mini Games: monster hunt with 1 Monster, 2 Monsters, Shapeshifter and Infection modes, across the Backrooms and 22 maps.",
+                  "Don\u0027t Splash: a 7-round crossing game on three maps, with a shark in the deep water.",
+                  "Gruesome: an optional gore mod, off by default.",
+                  "A soundboard that plays through your voice in private lobbies.",
+                  "Offline and private lobbies only. Joining a public lobby turns everything off."
+              ]
+}

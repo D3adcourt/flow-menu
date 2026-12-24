@@ -1,0 +1,310 @@
+FLOW â TERMS & CONDITIONS
+flow-menu.com
+============================================================
+
+Last updated 23 December 2026. These Terms are a plain-language agreement
+between you and the people who make and maintain Flow ("the Owner", "we", "us").
+They are written to be read, not to trick you.
+
+
+1. Agreement to these Terms
+---------------------------
+
+By downloading, installing, running or otherwise using Flow ("the Software"), or
+by using the flow-menu.com website ("the Site"), you agree to these Terms and
+Conditions ("Terms") in full. If you do not agree with any part of them, do not
+download, install or use Flow, and do not use the Site.
+
+These Terms apply every time you use Flow or the Site, including to every future
+version and update, unless a later version of the Terms replaces them.
+
+
+2. Definitions
+--------------
+- Flow / the Software â the Flow mod menu for Gorilla Tag, in any form,
+    including its files, code, assets, themes and updates.
+- The Site â flow-menu.com and its sub-pages.
+- The Game â Gorilla Tag, the virtual-reality game made by Another Axiom.
+- Private lobby â a room you create or join that is not a public matchmaking
+    room, where only people you have invited can play.
+- You â the person using Flow or the Site.
+
+
+3. Eligibility and age
+----------------------
+
+You may only use Flow and the Site if you are old enough to form a binding
+agreement where you live, or if a parent or legal guardian agrees to these Terms
+on your behalf and supervises your use. If you are under the age required by the
+Game's own terms or by your platform, you must have your parent or guardian's
+permission.
+
+By using Flow you confirm that you meet these requirements. If you do not, you
+must stop using Flow.
+
+
+4. What Flow is
+---------------
+
+Flow is a modification ("mod") for Gorilla Tag that runs on BepInEx. It adds a
+PC window, a laser-pointer "Deck OS" panel and an in-hand menu, together with
+features such as shader looks, menu themes, movement options, mini games and a
+soundboard.
+
+Flow is an independent, fan-made tool. It is not a product of, endorsed by, or
+supported by Another Axiom or the makers of the Game. It is provided for
+personal entertainment only.
+
+
+5. Flow is open source â The Flow License
+-----------------------------------------
+
+Flow's source code is open source. It is released under The Flow License, a
+custom licence that lets anyone read, use, modify and share the code, on three
+conditions: you must credit Flow and The Flow Team as the original source, you
+must keep your version open source, and you must release your version under the
+same licence. The Flow name and branding are not licensed and remain ours.
+
+Your rights to the code are governed by The Flow License in full; this summary
+is for convenience only, and if the two ever conflict, The Flow License controls
+for the code. These Terms still govern how you may use Flow (see sections 6 and
+7) regardless of the code licence. You can read the full licence on the
+downloads page or as a plain-text file in the source.
+
+
+6. Permitted use â offline and private lobbies only
+---------------------------------------------------
+
+Flow is intended to be used only in offline play and in private lobbies that you
+control. By design, Flow disables its features when you join a public lobby, and
+you agree not to attempt to defeat or work around that behaviour.
+
+You agree to use Flow only in a way that affects you and the people who have
+knowingly chosen to play with you in a private space.
+
+
+7. Prohibited use
+-----------------
+
+You must not use Flow, or anything you obtain from the Site, to harm, harass,
+deceive or interfere with other people, their accounts, their devices, or the
+Game's services. In particular, and without limiting the above, you must not:
+- use Flow, or any feature of it, in public lobbies or against players who have
+    not chosen to play with you;
+- crash, freeze, lag, disconnect, spam, impersonate, spy on, track, or otherwise
+    disrupt or spoil the experience of any other player;
+- create, operate or coordinate fake or automated accounts ("bots") to join,
+    flood, raid or disrupt lobbies or the Game's services;
+- use Flow to gain an unfair advantage over, or to bully, threaten, or target,
+    any other person;
+- attempt to access, probe, overload, or interfere with any server, account, or
+    system you do not own or are not authorised to use;
+- break the Game's own terms of service, your platform's rules, or any law that
+    applies to you.
+
+These uses are not supported, not endorsed, and are a breach of these Terms. You
+are solely responsible for how you choose to use Flow.
+
+
+8. Your account and your risk
+-----------------------------
+
+Using any modification with an online game may carry risks, including the
+possibility that the Game's developer restricts, suspends or bans your account.
+You understand and accept that you use Flow entirely at your own risk, and that
+the Owner is not responsible for any action taken against your account, your
+purchases, your progress, or your device.
+
+You are responsible for keeping backups and for deciding whether the risk is
+acceptable to you before you install anything.
+
+
+9. No affiliation with the Game
+-------------------------------
+
+Flow and the Site are not made by, affiliated with, endorsed by, sponsored by,
+or approved by Another Axiom or any maker, publisher or distributor of Gorilla
+Tag. "Gorilla Tag" and all related names, logos and marks are the property of
+their respective owners and are used here only to describe compatibility.
+
+
+10. Intellectual property
+-------------------------
+
+The Flow Team holds the copyright in Flow and the Site. The source code is made
+available to you under The Flow License (section 5), which grants you broad
+rights to use, modify and share it as long as you meet that licence's
+conditions. Nothing here takes away the rights that licence gives you.
+
+The Flow name, logo and branding are not open source and are not licensed to
+you: you may say your work is based on Flow, but you may not use our name or
+branding as your own or in a way that implies your version is official.
+Third-party names and marks (such as "Gorilla Tag") belong to their owners and
+are used only for description. The Site's own text, layout and images are not
+part of the code licence and may not be copied wholesale without permission.
+
+
+11. Themes and user content
+---------------------------
+
+Flow lets you create and share menu themes and similar customisations ("User
+Content"). You are responsible for your User Content and confirm that you have
+the right to create and share it, and that it does not infringe anyone's rights
+or break these Terms.
+
+By sharing User Content through Flow or its community, you grant the Owner a
+non-exclusive, worldwide, royalty-free licence to host, display and distribute
+it within Flow and its community so that the feature can work. You keep
+ownership of your User Content.
+
+
+12. The Discord community
+-------------------------
+
+Flow is shared and supported through a Discord server. That server has its own
+rules, and Discord has its own terms. When you join, you agree to follow those
+rules. We may remove, mute or ban anyone who breaks them, who misuses Flow, or
+who encourages others to do so, at our discretion.
+
+
+13. Updates and availability
+----------------------------
+
+Flow is updated from time to time, often after the Game updates. We do not
+promise that Flow will always be available, that it will work with every version
+of the Game, or that any particular feature will be kept. We may add, change,
+pause or remove features, or stop offering Flow entirely, at any time and
+without notice.
+
+The Site, including the status page, is provided for convenience and may be
+inaccurate or out of date at any given moment.
+
+
+14. Downloads and third-party services
+--------------------------------------
+
+Flow may be distributed through third-party services such as Discord, and the
+Site may link to third-party sites. We do not control those services and are not
+responsible for them, their content, or their terms. Only download Flow from the
+official channels we point to, and check what you download. You use third-party
+services under their terms, not ours.
+
+
+15. Price
+---------
+
+Flow is currently provided free of charge. If this ever changes, the terms of
+any paid offering will be made clear before you are asked to pay. Being free
+does not reduce any of the disclaimers or limits in these Terms.
+
+
+16. Disclaimer of warranties
+----------------------------
+
+Flow and the Site are provided "as is" and "as available", with all faults and
+without warranty of any kind, whether express, implied or statutory, to the
+fullest extent the law allows. We do not warrant that Flow will be
+uninterrupted, error-free, secure, free of harmful components, or fit for any
+particular purpose, or that it will not affect the Game, your account, or your
+device.
+
+Some places do not allow certain warranties to be excluded; where that is the
+case, the excluded warranties are limited to the minimum the law requires.
+
+
+17. Limitation of liability
+---------------------------
+
+To the fullest extent permitted by law, the Owner and anyone involved in making
+Flow or the Site will not be liable for any indirect, incidental, special,
+consequential, exemplary or punitive damages, or for any loss of data, accounts,
+progress, purchases, goodwill or profits, arising out of or relating to your use
+of (or inability to use) Flow or the Site, even if we have been advised of the
+possibility.
+
+To the extent any liability cannot be excluded, our total liability to you for
+all claims relating to Flow or the Site is limited to the greater of the amount
+you paid us for Flow (which may be nothing) or ten US dollars.
+
+
+18. Indemnity
+-------------
+
+You agree to indemnify and hold harmless the Owner and everyone involved in Flow
+from any claims, losses, liabilities, damages, costs and expenses (including
+reasonable legal fees) arising from your use or misuse of Flow or the Site, your
+User Content, or your breach of these Terms or of any law or third-party right.
+
+
+19. Suspension and termination
+------------------------------
+
+We may suspend or end your licence to use Flow, and your access to our community
+and services, at any time, with or without notice, if you breach these Terms or
+misuse Flow. This licence also ends automatically if you stop meeting the
+requirements in these Terms.
+
+You may stop using Flow at any time by deleting it. Sections that by their
+nature should survive termination â including sections 7 to 10 and 16 to 24 â
+continue to apply after your licence ends.
+
+
+20. Privacy and data
+--------------------
+
+The Site is a simple static website. It is served through a hosting provider
+that may process basic technical information, such as your IP address and
+request logs, to deliver and protect the Site. We do not sell your personal
+information.
+
+If you join the Discord community, your information there is handled under
+Discord's own policies. Do not share sensitive personal information with us; we
+do not ask for it.
+
+
+21. Changes to these Terms
+--------------------------
+
+We may update these Terms from time to time. When we do, we will change the
+"last updated" date at the top. Changes take effect when posted. If you keep
+using Flow or the Site after a change, you accept the updated Terms. If you do
+not agree to a change, stop using Flow and the Site.
+
+
+22. Severability
+----------------
+
+If any part of these Terms is found to be unenforceable, that part will be
+limited or removed to the minimum extent necessary, and the rest of the Terms
+will stay in full force.
+
+
+23. Entire agreement
+--------------------
+
+These Terms, together with any rules posted on our community, are the entire
+agreement between you and the Owner about Flow and the Site, and replace any
+earlier understanding on the subject. Our failure to enforce any part of these
+Terms is not a waiver of it.
+
+
+24. Governing law and disputes
+------------------------------
+
+These Terms, and any dispute arising from them or from your use of Flow or the
+Site, are governed by the laws that apply where the Owner is based, without
+regard to conflict-of-law rules, and subject to any rights you have under the
+mandatory consumer laws of the country where you live. You agree to try to
+resolve any dispute with us informally first by contacting us.
+
+
+25. Contact
+-----------
+
+Questions about these Terms, or about Flow, are best sent through the official
+Flow Discord. We may not be able to reply to every message, but it is the right
+place to reach us.
+
+
+============================================================
+The styled version of these Terms is at https://flow-menu.com/terms
